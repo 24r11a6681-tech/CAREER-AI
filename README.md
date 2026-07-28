@@ -39,3 +39,31 @@ carrer-guidence/
     ├── base.html          # Master layout with Navbar & CareerAI Chatbot
     ├── index.html         # Homepage / Hero section
     └── pathways.html      # Interactive Life-Stage Pathway Explorer
+
+```
+
+---
+
+
+## 🔮 Future Improvements
+
+* Integrate a Real LLM (OpenAI / Gemini API) for dynamic career advice
+* Deploy the web application to a live platform (Render / Vercel)
+* Support personalized skill assessment tests with career score matching
+* Add multi-language support for regional educational guidance
+
+---
+
+## 🕵️ Author
+
+PANDUGA HARSHITHA
+
+B.Tech - Artificial Intelligence & Machine Learning
+
+Geethanjali College of Engineering and Technology
+
+```
+
+Copy and paste this directly into your **`README.md`** file, and you're good to upload!
+
+```
