@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Guidance System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style> body { font-family: 'Poppins', sans-serif; } </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center h-16">
+            <a href="/" class="text-xl font-bold text-blue-600 flex items-center gap-2">
+                <i class="fa-solid fa-compass"></i> CAREER AI
+            </a>
+            <div class="flex gap-6 text-sm font-medium">
+                <a href="/" class="hover:text-blue-600">Home</a>
+                <a href="/pathways?stage=after_10th" class="hover:text-blue-600">Career Pathways</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="min-h-screen">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Floating Chatbot Widget -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="document.getElementById('chatBox').classList.toggle('hidden')" class="p-4 bg-blue-600 text-white rounded-full shadow-lg hover:scale-105 transition">
+            <i class="fa-solid fa-robot text-xl"></i>
+        </button>
+        <div id="chatBox" class="hidden w-80 h-96 bg-white border border-slate-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden fixed bottom-20 right-6">
+            <div class="p-3 bg-blue-600 text-white font-semibold flex justify-between items-center">
+                <span><i class="fa-solid fa-bot mr-2"></i>AI Career Assistant</span>
+                <button onclick="document.getElementById('chatBox').classList.add('hidden')">&times;</button>
+            </div>
+            <div id="chatLogs" class="flex-1 p-3 overflow-y-auto space-y-2 text-xs bg-slate-50">
+                <div class="bg-white p-2 rounded-xl border border-slate-200">Hi! Ask me what career options you have after 10th, 12th, or Graduation!</div>
+            </div>
+            <div class="p-2 border-t flex gap-2">
+                <input type="text" id="chatMsg" placeholder="Ask something..." class="flex-1 px-2 py-1 border text-xs rounded-xl focus:outline-none">
+                <button onclick="sendChat()" class="px-3 py-1 bg-blue-600 text-white text-xs rounded-xl">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Script -->
+    <script>
+        async function sendChat() {
+            const input = document.getElementById('chatMsg');
+            const msg = input.value.trim();
+            if(!msg) return;
+
+            const logs = document.getElementById('chatLogs');
+            logs.innerHTML += `<div class="text-right"><span class="bg-blue-600 text-white p-2 rounded-xl inline-block">${msg}</span></div>`;
+            input.value = '';
+
+            const res = await fetch('/api/chatbot', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({message: msg})
+            });
+            const data = await res.json();
+            logs.innerHTML += `<div><span class="bg-white border p-2 rounded-xl inline-block">${data.reply}</span></div>`;
+            logs.scrollTop = logs.scrollHeight;
+        }
+    </script>
+</body>
+</html>
