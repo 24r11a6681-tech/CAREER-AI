@@ -62,8 +62,3 @@ B.Tech - Artificial Intelligence & Machine Learning
 
 Geethanjali College of Engineering and Technology
 
-```
-
-Copy and paste this directly into your **`README.md`** file, and you're good to upload!
-
-```
